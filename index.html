@@ -17,45 +17,245 @@ nav{background:var(--paper);gap:22px;border-bottom:1px solid #cecfc2}nav button.
 @media print{#snow,.holiday-art,.season-line,.holiday-footer{display:none!important}.hero{background:white!important;color:#222!important;border:0;padding:0}.hero .eyebrow,.hero .muted{color:#555}.hero:before{display:none}.report-open #reportView{background:white!important;color:#222}body{background:white!important}}
 
 .essay-sheet{border:1px solid var(--line);background:#fffdf8;border-radius:6px;padding:clamp(16px,4vw,32px);margin:20px 0}.essay-sheet textarea{min-height:360px;line-height:1.9;font-size:14px;background:#fff;resize:vertical}.essay-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.essay-actions button{font-size:12px}.essay-notice{font-size:12px;color:var(--muted);margin:10px 0}.report-essay{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;margin:25px 0}.report-essay p{white-space:pre-wrap}@media print{.report-essay{font-size:11pt;orphans:3;widows:3}}
+.essay-languages{display:flex;flex-wrap:wrap;gap:6px 10px;border:0;padding:0;margin:12px 0 0;min-inline-size:0}
+.essay-languages legend{font-weight:600;margin-bottom:5px;padding:0}
+.essay-languages label{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:5px 12px;cursor:pointer;border:1px solid var(--line);border-radius:5px;background:#fffefa}
+.essay-languages input{margin:0;accent-color:var(--accent)}
 </style></head><body><div id="snow" aria-hidden="true"></div><div class="shell"><header class="top"><div class="brand">LIFE RESET / WORKBOOK</div><div class="tools"><button id="snowToggle" aria-pressed="true" title="눈 효과 켜기 / 끄기">눈 끄기</button><button id="english" aria-pressed="false">EN 원문</button><button id="export">백업</button><button id="import">불러오기</button><input id="file" type="file" accept="application/json,.json" hidden><button id="share" class="primary">답변 공유 / PDF</button></div></header><section class="hero"><svg class="holiday-art" viewBox="0 0 155 142" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg"><g class="branch" stroke-linecap="round" stroke-width="1.4"><path d="M151 1Q117 19 91 63M130 13l-27 1m19 7-26 3m18 6-28 5m19 3-24 8m14 3-18 11M130 13l-2 25m-9-15-3 26m-6-14-4 23m-7-12-6 22"/><path d="M153 30Q125 39 109 79m31-42-21 1m10 8-19 4m9 7-19 7m37-26-1 23m-11-13-4 25m-8-12-7 23"/></g><g class="gold" stroke-width="1.2" stroke-linecap="round"><path d="M125 44v35m-3 0h6m-3 0a10 10 0 1 0 0 20a10 10 0 1 0 0-20"/><path d="M125 81q-7 9 0 16q7-7 0-16"/><path d="M69 15v13m-6-6h12m-10-4 8 8m0-8-8 8M94 95v14m-7-7h14m-12-5 10 10m0-10-10 10M137 119v9m-4-4h8"/></g><g class="leaf"><path d="M145 15Q137 4 123 6Q132 18 145 15M140 19q-6 11-3 23q10-9 3-23M110 45q-15-4-21 6q14 4 21-6"/></g><g class="berry"><circle cx="141" cy="15" r="3.6"/><circle cx="134" cy="20" r="3"/><circle cx="143" cy="24" r="2.8"/></g><circle cx="80" cy="77" r="1.5" fill="#e0c486"/><circle cx="147" cy="68" r="1.5" fill="#e0c486"/></svg><div class="eyebrow">Dan Koe · One-day protocol</div><h1>Life Reset.</h1><p>단 하루, 삶의 방향을 다시 설계하기.</p><div class="season-line">A little reset for the holidays. ✧</div><p class="muted">원문 실천 질문 36개를 순서대로 번역한 워크북입니다. 각자의 답변은 이 브라우저에 저장됩니다.</p><span id="status" class="status" role="status" hidden></span><div class="progress"><div class="bar" role="progressbar" aria-label="작성 진행률" aria-valuemin="0" aria-valuemax="36" aria-valuenow="0"><span></span></div><strong id="count">0 / 36</strong></div></section><nav aria-label="워크북 단계" id="nav"></nav><main id="main"></main><footer><span class="holiday-footer">Wishing you a peaceful Christmas &amp; a fresh start.</span>원문: Dan Koe, <a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1" target="_blank" rel="noopener noreferrer">How to Fix Your Entire Life in 1 Day</a> · VI–VII 실천 부분.<br>사용자가 제공한 영문 전문 기반. 안내 문구는 요약 번역이며 질문은 모두 번역했습니다. 답변 공유는 읽기 전용 HTML 파일 또는 인쇄/PDF 저장으로 제공됩니다. 별도 서버나 실시간 공동 편집 기능은 없습니다.</footer></div><dialog id="shareDialog" class="share-dialog"><h2>답변 공유</h2><p class="muted">공유할 내용을 선택하세요. 원본 기록은 바뀌지 않으며 자동으로 전송되지 않습니다.</p><label for="shareName">작성자 이름 (선택)</label><input id="shareName" type="text" maxlength="100" placeholder="이름 또는 별명"><fieldset><legend>공유할 범위</legend><div id="shareSections"></div><label><input id="answeredOnly" type="checkbox" checked> 작성한 답변만 포함</label><label><input id="reportEnglish" type="checkbox"> 영어 원문도 포함</label></fieldset><p id="shareCount" class="muted" aria-live="polite"></p><div class="share-actions"><button id="previewReport" class="primary">미리보기 / PDF 저장</button><button id="downloadReport">읽기 전용 HTML</button><button id="closeShare">닫기</button></div><p class="note">HTML과 PDF는 선택한 답변의 사본입니다. 파일을 받은 사람은 내용을 읽거나 재공유할 수 있습니다. 민감한 답변은 공유 전 미리보기에서 확인하세요.</p></dialog><section id="reportView" hidden><div class="report-tools"><button id="backWorkbook">← 워크북 돌아가기</button><div class="share-actions" style="margin:0"><button id="saveReport">HTML 파일 저장</button><button id="printReport" class="primary">PDF 저장 / 인쇄</button></div></div><article class="report-body" id="reportBody"></article></section><script>
-const data={"ko": ["당신이 이미 익숙해져 받아들이며 살아가는, 무디지만 끊임없이 이어지는 불만은 무엇인가요? 깊은 고통이 아니라 그저 참고 견디게 된 것을 말합니다. (그것을 싫어하지 않으면 계속 참게 됩니다.)", "반복해서 불평하지만 실제로는 결코 바꾸지 않는 것은 무엇인가요? 지난 1년 동안 가장 자주 했던 불평 세 가지를 적어 보세요.", "각 불평에 대해, 당신의 말이 아니라 행동을 지켜본 사람은 당신이 실제로 무엇을 원한다고 결론 내릴까요?", "당신이 깊이 존경하는 사람에게 차마 인정할 수 없을 만큼 괴로운, 현재 삶에 관한 진실은 무엇인가요?", "앞으로 5년간 아무것도 바뀌지 않는다면, 평범한 화요일 하루를 묘사해 보세요. 어디에서 잠에서 깨나요? 몸 상태는 어떤가요? 가장 먼저 떠오르는 생각은 무엇인가요? 주변에는 누가 있나요? 오전 9시부터 오후 6시까지 무엇을 하나요? 밤 10시에는 어떤 기분인가요?", "이번에는 10년 후를 상상해 보세요. 무엇을 놓쳤나요? 어떤 기회가 사라졌나요? 누가 당신을 포기했나요? 당신이 없는 자리에서 사람들은 당신에 대해 뭐라고 말하나요?", "삶의 마지막에 이르렀습니다. 당신은 안전한 삶을 선택했고, 기존의 패턴을 한 번도 깨지 않았습니다. 그 대가는 무엇이었나요? 스스로에게 무엇을 느끼거나 시도하거나 어떤 사람이 되는 것을 허락하지 않았나요?", "당신이 방금 묘사한 미래를 이미 살아가고 있는 주변 사람은 누구인가요? 같은 방향으로 5년, 10년, 20년 앞서 있는 사람인가요? 그 사람처럼 되는 것을 생각하면 어떤 기분이 드나요?", "실제로 변화하려면 어떤 정체성을 내려놓아야 할까요? (“나는 ~하는 사람이다.”) 더 이상 그런 사람이 아니게 된다면 사회적으로 어떤 대가를 치르게 될까요?", "당신이 아직 변화하지 않은 가장 부끄러운 이유는 무엇인가요? 합리적으로 들리기보다는 당신이 나약하거나 겁이 많거나 게으르게 들리게 만드는 이유 말입니다.", "현재의 행동이 자기 보호의 한 형태라면, 당신은 정확히 무엇을 보호하고 있나요? 그리고 그 보호를 위해 어떤 대가를 치르고 있나요?", "잠시 현실성을 잊어 보세요. 손가락을 튕기는 것만으로 3년 후 다른 삶을 살 수 있다면, 현실적인 삶이 아니라 당신이 정말 원하는 삶은 무엇인가요? 평범한 화요일은 어떤 모습인가요? 질문 5와 같은 수준으로 자세히 묘사해 보세요.", "그 삶이 억지스럽지 않고 자연스럽게 느껴지려면 자신에 대해 무엇을 믿어야 할까요? 정체성을 나타내는 문장을 적어 보세요. “나는 ~하는 사람이다.”", "이미 그런 사람이 되었다면 이번 주에 할 한 가지 일은 무엇인가요?", "지금 이 행동을 함으로써 나는 무엇을 피하고 있나요?", "누군가 지난 두 시간 동안의 나를 촬영했다면, 내가 삶에서 무엇을 원한다고 결론 내릴까요?", "나는 내가 싫어하는 삶을 향해 가고 있나요, 아니면 원하는 삶을 향해 가고 있나요?", "중요하지 않은 척하고 있는 것 중 가장 중요한 것은 무엇인가요?", "오늘 진정한 욕구가 아니라 자신의 정체성을 지키기 위해 한 행동은 무엇인가요? (힌트: 당신이 하는 대부분의 행동입니다.)", "오늘 언제 가장 살아 있다고 느꼈나요? 언제 가장 생기를 잃었다고 느꼈나요?", "사람들이 나를 [질문 10에 적은 정체성]으로 봐 주기를 더 이상 바라지 않는다면, 무엇이 달라질까요?", "내 삶의 어느 부분에서 생동감을 포기하는 대신 안전을 택하고 있나요?", "내가 되고 싶은 사람의 가장 작은 형태를 내일 실천한다면 어떤 모습일까요?", "오늘 하루를 보낸 후, 지금까지 내가 제자리걸음 했던 이유로 가장 진실하게 느껴지는 것은 무엇인가요?", "진짜 적은 무엇인가요? 분명히 이름을 붙여 보세요. 상황이나 다른 사람이 아니라, 지금까지 모든 것을 좌우해 온 내면의 패턴 또는 믿음입니다.", "절대로 내 삶이 그렇게 되도록 내버려 두지 않겠다는 뜻을 담은 문장을 하나 적어 보세요. 이것은 압축된 안티 비전입니다. 읽었을 때 어떤 감정이 일어나는 문장이어야 합니다.", "앞으로 변화할 수 있다는 사실을 염두에 두고, 내가 만들어 가고 있는 삶을 한 문장으로 표현해 보세요. 이것이 최소 실행 가능 비전(MVP)입니다.", "1년의 관점: 1년 후 무엇이 사실이 되어 있어야 기존의 패턴을 깼다는 것을 알 수 있을까요? 구체적인 한 가지를 적으세요.", "1개월의 관점: 1년의 목표가 여전히 가능하려면 한 달 후 무엇이 이루어져 있어야 할까요?", "하루의 관점: 내가 되어 가는 사람이라면 자연스럽게 할 행동 중, 내일 시간을 따로 확보해 실행할 수 있는 2~3가지는 무엇인가요?", "안티 비전 — 내 삶을 괴롭게 하는 것, 혹은 다시는 경험하고 싶지 않은 삶은 무엇인가요?", "비전 — 지금 내가 원한다고 생각하며, 그 방향으로 나아가면서 발전시킬 수 있는 이상적인 삶은 무엇인가요?", "1년 목표 — 1년 후 나의 삶은 어떤 모습일까요? 그것은 내가 원하는 삶에 더 가까운가요?", "1개월 프로젝트 — 무엇을 배워야 하나요? 어떤 기술을 익혀야 하나요? 1년 목표에 더 가까워지기 위해 무엇을 만들 수 있나요?", "매일의 핵심 행동 — 프로젝트를 완성에 더 가까워지게 하는 우선순위 높고 실질적인 진전을 만드는 과제는 무엇인가요?", "제약 조건 — 내 비전을 처음부터 구축하기 위해서라도 희생하고 싶지 않은 것은 무엇인가요?"], "en": ["What is the dull and persistent dissatisfaction you’ve learned to live with? Not the deep suffering but what you’ve learned to tolerate. (If you don’t hate it, you will tolerate it)", "What do you complain about repeatedly but never actually change? Write down the three complaints you’ve voiced most often in the past year.", "For each complaint: What would someone who watched your behavior (not your words) conclude that you actually want?", "What truth about your current life would be unbearable to admit to someone you deeply respect?", "If absolutely nothing changes for the next five years, describe an average Tuesday. Where do you wake up? What does your body feel like? What’s the first thing you think about? Who’s around you? What do you do between 9am and 6pm? How do you feel at 10pm?", "Now do it but for ten years. What have you missed? What opportunities closed? Who gave up on you? What do people say about you when you’re not in the room?", "You’re at the end of your life. You lived the safe version. You never broke the pattern. What was the cost? What did you never let yourself feel, try, or become?", "Who in your life is already living the future you just described? Someone five, ten, twenty years ahead on the same trajectory? What do you feel when you think about becoming them?", "What identity would you have to give up to actually change? (”I am the type of person who...”) What would it cost you socially to no longer be that person?", "What is the most embarrassing reason you haven’t changed? The one that makes you sound weak, scared, or lazy rather than reasonable?", "If your current behavior is a form of self-protection, what exactly are you protecting? And what is that protection costing you?", "Forget practicality for a minute. If you could snap your fingers and be living a different life in three years, not what’s realistic, what you actually want? What does an average Tuesday look like? Same level of detail as question 5.", "What would you have to believe about yourself for that life to feel natural rather than forced? Write the identity statement: “I am the type of person who...”", "What is one thing you would do this week if you were already that person?", "11:00am: What am I avoiding right now by doing what I’m doing?", "1:30pm: If someone filmed the last two hours, what would they conclude I want from my life?", "3:15pm: Am I moving toward the life I hate or the life I want?", "5:00pm: What’s the most important thing I’m pretending isn’t important?", "7:30pm: What did I do today out of identity protection rather than genuine desire? (Hint: it’s most things you do)", "9:00pm: When did I feel most alive today? When did I feel most dead?", "What would change if I stopped needing people to see me as [the identity you wrote in question 10]?", "Where in my life am I trading aliveness for safety?", "What’s the smallest version of the person I want to become that I could be tomorrow?", "After today, what feels most true about why you’ve been stuck?", "What is the actual enemy? Name it clearly. Not circumstances. Not other people. The internal pattern or belief that has been running the show.", "Write a single sentence that captures what you refuse to let your life become. This is your anti-vision compressed. It should make you feel something when you read it.", "Write a single sentence that captures what you’re building toward, knowing it will evolve. This is your vision MVP.", "One-year lens: What would have to be true in one year for you to know you’ve broken the old pattern? One concrete thing.", "One-month lens: What would have to be true in one month for the one-year lens to remain possible?", "Daily lens: What are 2-3 actions you can timeblock tomorrow that the person you’re becoming would simply do?", "Anti-vision – What is the bane of my existence, or the life I never want to experience again?", "Vision – What is the ideal life that I think I want and can improve as I work toward it?", "1 year goal – What will my life look like in 1 year time, and is that closer to the life I want?", "1 month project – What do I need to learn? What skills do I need to acquire? What can I build that will move me closer to the one year goal?", "Daily levers – What are the priority, needle-moving tasks that bring my project closer to completion?", "Constraints – What am I not willing to sacrifice to achieve my vision from the ground up?"], "sections": [{"title": "아침", "sub": "심리적 자기 탐구 · Vision & Anti-Vision", "intro": "15~30분을 확보해 스스로 생각하고 답하세요. 이 과정의 성찰을 AI에 대신 맡기지 마세요. 바로 답할 수 없다면 나중에 돌아와도 됩니다.", "groups": [[0, 4, "현재 삶의 불만", "현재의 삶에서 느끼는 고통을 알아차립니다."], [4, 11, "안티 비전", "살고 싶지 않은 삶을 분명히 인식하고 그 에너지를 긍정적인 방향으로 전환합니다."], [11, 14, "최소 실행 가능 비전", "처음에는 불분명해도 경험을 쌓으며 구체화할 수 있는 비전을 만듭니다."]]}, {"title": "낮", "sub": "자동 조종 중단 · 무의식적 패턴 깨기", "intro": "아침에 작성한 내용을 하루 종일 생각하세요. 휴대전화 알림이나 캘린더에 질문을 등록하고, 자신의 일정과 충돌하지 않도록 조정해 보세요.", "groups": [[14, 20, "시간대별 질문", "원문에 제시된 시간을 그대로 표시했습니다."], [20, 23, "이동하거나 쉬는 동안", "통근, 산책, 휴식 시간에 생각해 보세요."]]}, {"title": "저녁", "sub": "깨달음 통합 · 새로운 성장의 시작", "intro": "오늘 얻은 깨달음을 정리하고, 내일부터 나아갈 방향을 결정하세요. 목표는 고정된 종착점이 아니라 행동을 이끄는 관점으로 생각합니다.", "groups": [[23, 27, "오늘의 깨달음", ""], [27, 30, "세 가지 관점", ""]]}, {"title": "인생 설계", "sub": "인생을 비디오 게임으로 만들기", "intro": "새 페이지에 여섯 가지 요소를 적어 하나의 일관된 계획으로 정리하세요.", "groups": [[30, 36, "6가지 구성 요소", "비전은 승리 조건, 안티 비전은 잃을 것, 1년 목표는 미션, 1개월 프로젝트는 보스전, 매일의 핵심 행동은 퀘스트, 제약은 규칙입니다."]]}], "times": ["11:00", "13:30", "15:15", "17:00", "19:30", "21:00"]}; const $=id=>document.getElementById(id);let section=0, profile='me', english=false;const key='life-reset-source-v1';let state={me:{},friend:{}};let storage=true;try{const saved=localStorage.getItem(key);if(saved){const p=JSON.parse(saved);for(const k of ['me','friend'])if(p[k]&&typeof p[k]==='object')state[k]=p[k]}}catch(e){storage=false}function save(){try{localStorage.setItem(key,JSON.stringify(state));$('status').hidden=true; $('status').textContent='이 브라우저에 저장됨'}catch(e){storage=false;$('status').hidden=false;$('status').textContent='자동 저장 불가 · 백업해 주세요'}}function progress(){let n=data.ko.filter((_,i)=>String(state[profile][i]||'').trim()).length;$('count').textContent=n+' / 36';document.querySelector('.bar span').style.width=(n/36*100)+'%';document.querySelector('.bar').setAttribute('aria-valuenow',n)}function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}function go(i){section=i;render();$('nav').scrollIntoView({block:'start',behavior:'auto'})}function render(){const nav=$('nav'), main=$('main');nav.replaceChildren();main.replaceChildren();data.sections.forEach((s,i)=>{const b=el('button',i===section?'active':'',`0${i+1} / ${s.title}`);b.setAttribute('aria-current',i===section?'step':'false');b.onclick=()=>go(i);nav.append(b)});const finalTab=el('button',section===4?'active':'','05 / 나의 설계문');finalTab.setAttribute('aria-current',section===4?'step':'false');finalTab.onclick=()=>go(4);nav.append(finalTab);if(section===4){renderEssay(main);progress();return}const s=data.sections[section], head=el('div','section-head');head.append(el('div','eyebrow',`PART 0${section+1}`),el('h2','',s.title),el('p','muted',s.sub),el('p','',s.intro));main.append(head);for(const [start,end,title,desc] of s.groups){const g=el('section','group');g.append(el('h3','',title));if(desc)g.append(el('p','muted',desc));for(let i=start;i<end;i++){const q=el('div','question'),qh=el('div','qhead'),number=i>=14&&i<=19?data.times[i-14]:String(i+1).padStart(2,'0');const label=el('label','prompt',data.ko[i]);label.htmlFor='q'+i;qh.append(el('span','num',number),label);q.append(qh,el('p','en',data.en[i]));if(i===20)q.append(el('p','note','원문은 질문 10을 참조하지만, 정체성을 내려놓는 질문은 순서상 질문 9입니다. 원문의 참조 번호를 그대로 유지했습니다.'));const a=el('textarea','answer');a.id='q'+i;a.placeholder='나의 생각을 적어 보세요.';a.value=state[profile][i]||'';a.oninput=()=>{state[profile][i]=a.value;save();progress()};q.append(a);g.append(q)}main.append(g)}const pager=el('div','pager');if(section>0){const b=el('button','','이전 단계');b.onclick=()=>go(section-1);pager.append(b)}else pager.append(el('span'));if(section<4){const b=el('button','primary',section===3?'나의 인생 설계문 만들기 →':'다음 단계');b.onclick=()=>go(section+1);pager.append(b)}main.append(pager);main.classList.toggle('show-en',english);progress();$('status').hidden=storage;$('status').textContent=storage?'자동 저장 켜짐':'자동 저장 불가 · 백업해 주세요'}$('english').onclick=()=>{english=!english;$('english').setAttribute('aria-pressed',english);$('english').textContent=english?'EN 원문 숨기기':'EN 원문';$('main').classList.toggle('show-en',english)};function backup(){const a=document.createElement('a');const url=URL.createObjectURL(new Blob([JSON.stringify({format:'life-reset-v1',answers:state[profile]},null,2)],{type:'application/json'}));a.href=url;a.download='life-reset-'+profile+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}$('export').onclick=backup;$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(v.format!=='life-reset-v1'||!v.answers||typeof v.answers!=='object'||Array.isArray(v.answers))throw Error();const clean={};for(let i=0;i<36;i++)if(typeof v.answers[i]==='string')clean[i]=v.answers[i];if(typeof v.answers.__essay==='string'){clean.__essay=v.answers.__essay;clean.__essaySource=typeof v.answers.__essaySource==='string'?v.answers.__essaySource:'';}if(confirm('내 기록을 백업 파일 내용으로 바꿀까요?')){state[profile]=clean;save();render()}}catch(e){alert('올바른 Life Reset 백업 파일이 아닙니다.')}finally{$('file').value=''}};const selected=()=>Array.from($('shareSections').querySelectorAll('input:checked')).map(x=>Number(x.value));
+const data={"ko": ["당신이 이미 익숙해져 받아들이며 살아가는, 무디지만 끊임없이 이어지는 불만은 무엇인가요? 깊은 고통이 아니라 그저 참고 견디게 된 것을 말합니다. (그것을 싫어하지 않으면 계속 참게 됩니다.)", "반복해서 불평하지만 실제로는 결코 바꾸지 않는 것은 무엇인가요? 지난 1년 동안 가장 자주 했던 불평 세 가지를 적어 보세요.", "각 불평에 대해, 당신의 말이 아니라 행동을 지켜본 사람은 당신이 실제로 무엇을 원한다고 결론 내릴까요?", "당신이 깊이 존경하는 사람에게 차마 인정할 수 없을 만큼 괴로운, 현재 삶에 관한 진실은 무엇인가요?", "앞으로 5년간 아무것도 바뀌지 않는다면, 평범한 화요일 하루를 묘사해 보세요. 어디에서 잠에서 깨나요? 몸 상태는 어떤가요? 가장 먼저 떠오르는 생각은 무엇인가요? 주변에는 누가 있나요? 오전 9시부터 오후 6시까지 무엇을 하나요? 밤 10시에는 어떤 기분인가요?", "이번에는 10년 후를 상상해 보세요. 무엇을 놓쳤나요? 어떤 기회가 사라졌나요? 누가 당신을 포기했나요? 당신이 없는 자리에서 사람들은 당신에 대해 뭐라고 말하나요?", "삶의 마지막에 이르렀습니다. 당신은 안전한 삶을 선택했고, 기존의 패턴을 한 번도 깨지 않았습니다. 그 대가는 무엇이었나요? 스스로에게 무엇을 느끼거나 시도하거나 어떤 사람이 되는 것을 허락하지 않았나요?", "당신이 방금 묘사한 미래를 이미 살아가고 있는 주변 사람은 누구인가요? 같은 방향으로 5년, 10년, 20년 앞서 있는 사람인가요? 그 사람처럼 되는 것을 생각하면 어떤 기분이 드나요?", "실제로 변화하려면 어떤 정체성을 내려놓아야 할까요? (“나는 ~하는 사람이다.”) 더 이상 그런 사람이 아니게 된다면 사회적으로 어떤 대가를 치르게 될까요?", "당신이 아직 변화하지 않은 가장 부끄러운 이유는 무엇인가요? 합리적으로 들리기보다는 당신이 나약하거나 겁이 많거나 게으르게 들리게 만드는 이유 말입니다.", "현재의 행동이 자기 보호의 한 형태라면, 당신은 정확히 무엇을 보호하고 있나요? 그리고 그 보호를 위해 어떤 대가를 치르고 있나요?", "잠시 현실성을 잊어 보세요. 손가락을 튕기는 것만으로 3년 후 다른 삶을 살 수 있다면, 현실적인 삶이 아니라 당신이 정말 원하는 삶은 무엇인가요? 평범한 화요일은 어떤 모습인가요? 질문 5와 같은 수준으로 자세히 묘사해 보세요.", "그 삶이 억지스럽지 않고 자연스럽게 느껴지려면 자신에 대해 무엇을 믿어야 할까요? 정체성을 나타내는 문장을 적어 보세요. “나는 ~하는 사람이다.”", "이미 그런 사람이 되었다면 이번 주에 할 한 가지 일은 무엇인가요?", "지금 이 행동을 함으로써 나는 무엇을 피하고 있나요?", "누군가 지난 두 시간 동안의 나를 촬영했다면, 내가 삶에서 무엇을 원한다고 결론 내릴까요?", "나는 내가 싫어하는 삶을 향해 가고 있나요, 아니면 원하는 삶을 향해 가고 있나요?", "중요하지 않은 척하고 있는 것 중 가장 중요한 것은 무엇인가요?", "오늘 진정한 욕구가 아니라 자신의 정체성을 지키기 위해 한 행동은 무엇인가요? (힌트: 당신이 하는 대부분의 행동입니다.)", "오늘 언제 가장 살아 있다고 느꼈나요? 언제 가장 생기를 잃었다고 느꼈나요?", "사람들이 나를 [질문 10에 적은 정체성]으로 봐 주기를 더 이상 바라지 않는다면, 무엇이 달라질까요?", "내 삶의 어느 부분에서 생동감을 포기하는 대신 안전을 택하고 있나요?", "내가 되고 싶은 사람의 가장 작은 형태를 내일 실천한다면 어떤 모습일까요?", "오늘 하루를 보낸 후, 지금까지 내가 제자리걸음 했던 이유로 가장 진실하게 느껴지는 것은 무엇인가요?", "진짜 적은 무엇인가요? 분명히 이름을 붙여 보세요. 상황이나 다른 사람이 아니라, 지금까지 모든 것을 좌우해 온 내면의 패턴 또는 믿음입니다.", "절대로 내 삶이 그렇게 되도록 내버려 두지 않겠다는 뜻을 담은 문장을 하나 적어 보세요. 이것은 압축된 안티 비전입니다. 읽었을 때 어떤 감정이 일어나는 문장이어야 합니다.", "앞으로 변화할 수 있다는 사실을 염두에 두고, 내가 만들어 가고 있는 삶을 한 문장으로 표현해 보세요. 이것이 최소 실행 가능 비전(MVP)입니다.", "1년의 관점: 1년 후 무엇이 사실이 되어 있어야 기존의 패턴을 깼다는 것을 알 수 있을까요? 구체적인 한 가지를 적으세요.", "1개월의 관점: 1년의 목표가 여전히 가능하려면 한 달 후 무엇이 이루어져 있어야 할까요?", "하루의 관점: 내가 되어 가는 사람이라면 자연스럽게 할 행동 중, 내일 시간을 따로 확보해 실행할 수 있는 2~3가지는 무엇인가요?", "안티 비전 — 내 삶을 괴롭게 하는 것, 혹은 다시는 경험하고 싶지 않은 삶은 무엇인가요?", "비전 — 지금 내가 원한다고 생각하며, 그 방향으로 나아가면서 발전시킬 수 있는 이상적인 삶은 무엇인가요?", "1년 목표 — 1년 후 나의 삶은 어떤 모습일까요? 그것은 내가 원하는 삶에 더 가까운가요?", "1개월 프로젝트 — 무엇을 배워야 하나요? 어떤 기술을 익혀야 하나요? 1년 목표에 더 가까워지기 위해 무엇을 만들 수 있나요?", "매일의 핵심 행동 — 프로젝트를 완성에 더 가까워지게 하는 우선순위 높고 실질적인 진전을 만드는 과제는 무엇인가요?", "제약 조건 — 내 비전을 처음부터 구축하기 위해서라도 희생하고 싶지 않은 것은 무엇인가요?"], "en": ["What is the dull and persistent dissatisfaction you’ve learned to live with? Not the deep suffering but what you’ve learned to tolerate. (If you don’t hate it, you will tolerate it)", "What do you complain about repeatedly but never actually change? Write down the three complaints you’ve voiced most often in the past year.", "For each complaint: What would someone who watched your behavior (not your words) conclude that you actually want?", "What truth about your current life would be unbearable to admit to someone you deeply respect?", "If absolutely nothing changes for the next five years, describe an average Tuesday. Where do you wake up? What does your body feel like? What’s the first thing you think about? Who’s around you? What do you do between 9am and 6pm? How do you feel at 10pm?", "Now do it but for ten years. What have you missed? What opportunities closed? Who gave up on you? What do people say about you when you’re not in the room?", "You’re at the end of your life. You lived the safe version. You never broke the pattern. What was the cost? What did you never let yourself feel, try, or become?", "Who in your life is already living the future you just described? Someone five, ten, twenty years ahead on the same trajectory? What do you feel when you think about becoming them?", "What identity would you have to give up to actually change? (”I am the type of person who...”) What would it cost you socially to no longer be that person?", "What is the most embarrassing reason you haven’t changed? The one that makes you sound weak, scared, or lazy rather than reasonable?", "If your current behavior is a form of self-protection, what exactly are you protecting? And what is that protection costing you?", "Forget practicality for a minute. If you could snap your fingers and be living a different life in three years, not what’s realistic, what you actually want? What does an average Tuesday look like? Same level of detail as question 5.", "What would you have to believe about yourself for that life to feel natural rather than forced? Write the identity statement: “I am the type of person who...”", "What is one thing you would do this week if you were already that person?", "11:00am: What am I avoiding right now by doing what I’m doing?", "1:30pm: If someone filmed the last two hours, what would they conclude I want from my life?", "3:15pm: Am I moving toward the life I hate or the life I want?", "5:00pm: What’s the most important thing I’m pretending isn’t important?", "7:30pm: What did I do today out of identity protection rather than genuine desire? (Hint: it’s most things you do)", "9:00pm: When did I feel most alive today? When did I feel most dead?", "What would change if I stopped needing people to see me as [the identity you wrote in question 10]?", "Where in my life am I trading aliveness for safety?", "What’s the smallest version of the person I want to become that I could be tomorrow?", "After today, what feels most true about why you’ve been stuck?", "What is the actual enemy? Name it clearly. Not circumstances. Not other people. The internal pattern or belief that has been running the show.", "Write a single sentence that captures what you refuse to let your life become. This is your anti-vision compressed. It should make you feel something when you read it.", "Write a single sentence that captures what you’re building toward, knowing it will evolve. This is your vision MVP.", "One-year lens: What would have to be true in one year for you to know you’ve broken the old pattern? One concrete thing.", "One-month lens: What would have to be true in one month for the one-year lens to remain possible?", "Daily lens: What are 2-3 actions you can timeblock tomorrow that the person you’re becoming would simply do?", "Anti-vision – What is the bane of my existence, or the life I never want to experience again?", "Vision – What is the ideal life that I think I want and can improve as I work toward it?", "1 year goal – What will my life look like in 1 year time, and is that closer to the life I want?", "1 month project – What do I need to learn? What skills do I need to acquire? What can I build that will move me closer to the one year goal?", "Daily levers – What are the priority, needle-moving tasks that bring my project closer to completion?", "Constraints – What am I not willing to sacrifice to achieve my vision from the ground up?"], "sections": [{"title": "아침", "sub": "심리적 자기 탐구 · Vision & Anti-Vision", "intro": "15~30분을 확보해 스스로 생각하고 답하세요. 이 과정의 성찰을 AI에 대신 맡기지 마세요. 바로 답할 수 없다면 나중에 돌아와도 됩니다.", "groups": [[0, 4, "현재 삶의 불만", "현재의 삶에서 느끼는 고통을 알아차립니다."], [4, 11, "안티 비전", "살고 싶지 않은 삶을 분명히 인식하고 그 에너지를 긍정적인 방향으로 전환합니다."], [11, 14, "최소 실행 가능 비전", "처음에는 불분명해도 경험을 쌓으며 구체화할 수 있는 비전을 만듭니다."]]}, {"title": "낮", "sub": "자동 조종 중단 · 무의식적 패턴 깨기", "intro": "아침에 작성한 내용을 하루 종일 생각하세요. 휴대전화 알림이나 캘린더에 질문을 등록하고, 자신의 일정과 충돌하지 않도록 조정해 보세요.", "groups": [[14, 20, "시간대별 질문", "원문에 제시된 시간을 그대로 표시했습니다."], [20, 23, "이동하거나 쉬는 동안", "통근, 산책, 휴식 시간에 생각해 보세요."]]}, {"title": "저녁", "sub": "깨달음 통합 · 새로운 성장의 시작", "intro": "오늘 얻은 깨달음을 정리하고, 내일부터 나아갈 방향을 결정하세요. 목표는 고정된 종착점이 아니라 행동을 이끄는 관점으로 생각합니다.", "groups": [[23, 27, "오늘의 깨달음", ""], [27, 30, "세 가지 관점", ""]]}, {"title": "인생 설계", "sub": "인생을 비디오 게임으로 만들기", "intro": "새 페이지에 여섯 가지 요소를 적어 하나의 일관된 계획으로 정리하세요.", "groups": [[30, 36, "6가지 구성 요소", "비전은 승리 조건, 안티 비전은 잃을 것, 1년 목표는 미션, 1개월 프로젝트는 보스전, 매일의 핵심 행동은 퀘스트, 제약은 규칙입니다."]]}], "times": ["11:00", "13:30", "15:15", "17:00", "19:30", "21:00"]}; const $=id=>document.getElementById(id);let section=0, profile='me', english=false;const key='life-reset-source-v1';let state={me:{},friend:{}};let storage=true;try{const saved=localStorage.getItem(key);if(saved){const p=JSON.parse(saved);for(const k of ['me','friend'])if(p[k]&&typeof p[k]==='object')state[k]=p[k]}}catch(e){storage=false}function save(){try{localStorage.setItem(key,JSON.stringify(state));$('status').hidden=true; $('status').textContent='이 브라우저에 저장됨'}catch(e){storage=false;$('status').hidden=false;$('status').textContent='자동 저장 불가 · 백업해 주세요'}}function progress(){let n=data.ko.filter((_,i)=>String(state[profile][i]||'').trim()).length;$('count').textContent=n+' / 36';document.querySelector('.bar span').style.width=(n/36*100)+'%';document.querySelector('.bar').setAttribute('aria-valuenow',n)}function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}function go(i){section=i;render();$('nav').scrollIntoView({block:'start',behavior:'auto'})}function render(){const nav=$('nav'), main=$('main');nav.replaceChildren();main.replaceChildren();data.sections.forEach((s,i)=>{const b=el('button',i===section?'active':'',`0${i+1} / ${s.title}`);b.setAttribute('aria-current',i===section?'step':'false');b.onclick=()=>go(i);nav.append(b)});const finalTab=el('button',section===4?'active':'','05 / 나의 설계문');finalTab.setAttribute('aria-current',section===4?'step':'false');finalTab.onclick=()=>go(4);nav.append(finalTab);if(section===4){renderEssay(main);progress();return}const s=data.sections[section], head=el('div','section-head');head.append(el('div','eyebrow',`PART 0${section+1}`),el('h2','',s.title),el('p','muted',s.sub),el('p','',s.intro));main.append(head);for(const [start,end,title,desc] of s.groups){const g=el('section','group');g.append(el('h3','',title));if(desc)g.append(el('p','muted',desc));for(let i=start;i<end;i++){const q=el('div','question'),qh=el('div','qhead'),number=i>=14&&i<=19?data.times[i-14]:String(i+1).padStart(2,'0');const label=el('label','prompt',data.ko[i]);label.htmlFor='q'+i;qh.append(el('span','num',number),label);q.append(qh,el('p','en',data.en[i]));if(i===20)q.append(el('p','note','원문은 질문 10을 참조하지만, 정체성을 내려놓는 질문은 순서상 질문 9입니다. 원문의 참조 번호를 그대로 유지했습니다.'));const a=el('textarea','answer');a.id='q'+i;a.placeholder='나의 생각을 적어 보세요.';a.value=state[profile][i]||'';a.oninput=()=>{state[profile][i]=a.value;save();progress()};q.append(a);g.append(q)}main.append(g)}const pager=el('div','pager');if(section>0){const b=el('button','','이전 단계');b.onclick=()=>go(section-1);pager.append(b)}else pager.append(el('span'));if(section<4){const b=el('button','primary',section===3?'나의 인생 설계문 만들기 →':'다음 단계');b.onclick=()=>go(section+1);pager.append(b)}main.append(pager);main.classList.toggle('show-en',english);progress();$('status').hidden=storage;$('status').textContent=storage?'자동 저장 켜짐':'자동 저장 불가 · 백업해 주세요'}$('english').onclick=()=>{english=!english;$('english').setAttribute('aria-pressed',english);$('english').textContent=english?'EN 원문 숨기기':'EN 원문';$('main').classList.toggle('show-en',english)};function backup(){const a=document.createElement('a');const url=URL.createObjectURL(new Blob([JSON.stringify({format:'life-reset-v1',answers:state[profile]},null,2)],{type:'application/json'}));a.href=url;a.download='life-reset-'+profile+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}$('export').onclick=backup;$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(v.format!=='life-reset-v1'||!v.answers||typeof v.answers!=='object'||Array.isArray(v.answers))throw Error();const clean={};for(let i=0;i<36;i++)if(typeof v.answers[i]==='string')clean[i]=v.answers[i];
+for (const {text, source} of Object.values(essayFields)) {
+  if (typeof v.answers[text] !== 'string') continue;
+  clean[text] = v.answers[text];
+  clean[source] = typeof v.answers[source] === 'string' ? v.answers[source] : '';
+}
+if (v.answers.__essayLanguage === 'en') clean.__essayLanguage = 'en';
+if(confirm('내 기록을 백업 파일 내용으로 바꿀까요?')){state[profile]=clean;save();render()}}catch(e){alert('올바른 Life Reset 백업 파일이 아닙니다.')}finally{$('file').value=''}};const selected=()=>Array.from($('shareSections').querySelectorAll('input:checked')).map(x=>Number(x.value));
 let reportSnapshot=null;
 function buildReport(){const sections=selected();const entries=[];for(const si of sections){const sec=data.sections[si];const groups=[];for(const [start,end,title] of sec.groups){const items=[];for(let i=start;i<end;i++){const answer=String(state[profile][i]||'');if($('answeredOnly').checked&&!answer.trim())continue;items.push({i,answer})}if(items.length)groups.push({title,items})}if(groups.length)entries.push({title:sec.title,groups})}return {name:$('shareName').value.trim(),date:new Date().toLocaleDateString('ko-KR'),english:$('reportEnglish').checked,entries}}
 function reportCount(){return buildReport().entries.reduce((sum,s)=>sum+s.groups.reduce((n,g)=>n+g.items.length,0),0)}
 function updateShare(){const n=reportCount();$('shareCount').textContent=`공유할 질문 ${n}개 · 내 기록만 포함`; $('previewReport').disabled=$('downloadReport').disabled=n===0;}
-function reportContent(snap){const a=el('article','report-body');a.append(el('div','eyebrow','LIFE RESET / WORKBOOK'),el('h1','','Life Reset.'),el('p','',snap.essay!==undefined?'나의 인생 설계문':'나의 인생 재설계 기록'),el('p','report-meta',(snap.name?snap.name+' · ':'')+snap.date+' · 읽기 전용 사본'));if(snap.essay!==undefined){const essay=el('div','report-essay');for(const para of snap.essay.split(/\n\s*\n/)){essay.append(el('p','',para))}a.append(essay)}for(const s of snap.entries){a.append(el('h2','',s.title));for(const g of s.groups){a.append(el('h3','',g.title));for(const item of g.items){const q=el('div','report-q');const i=item.i;const num=i>=14&&i<=19?data.times[i-14]:String(i+1).padStart(2,'0');q.append(el('p','rq',num+' / '+data.ko[i]));if(snap.english)q.append(el('p','report-meta',data.en[i]));q.append(el('p','ra',item.answer.trim()?item.answer:'(미작성)'));a.append(q)}}}a.append(el('p','report-source','Dan Koe · How to Fix Your Entire Life in 1 Day · VI–VII 실천 부분 / 개인 작성 기록'));return a}
-function exportReport(snap){const a=reportContent(snap);const css=`:root{color-scheme:light;--line:#dedfd8;--muted:#666c63}*{box-sizing:border-box}body{font:15px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;color:#252823;background:#faf9f6;margin:0;padding:35px 22px}article{max-width:780px;margin:auto}.eyebrow{font-size:11px;letter-spacing:.14em;color:#666c63}h1{font:46px Georgia,serif;margin:12px 0}h2{font-size:24px;border-bottom:1px solid #dedfd8;padding-bottom:8px;margin:32px 0 12px}h3{font-size:17px;margin:20px 0 8px}.report-meta,.report-source{font-size:13px;color:#666c63}.report-q{margin:16px 0 22px;overflow-wrap:anywhere}.rq{font-weight:600;white-space:pre-wrap;margin:0 0 6px}.ra{white-space:pre-wrap;margin:0;padding:12px 15px;background:#fff;border-left:2px solid #dedfd8;overflow-wrap:anywhere}.report-essay{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;margin:25px 0}.report-essay p{white-space:pre-wrap}.report-source{margin-top:30px;border-top:1px solid #dedfd8;padding-top:15px}@media print{@page{size:A4;margin:17mm}body{padding:0;background:white;font-size:11pt}h2,h3,.rq{break-after:avoid}.ra{padding:5px 10px;orphans:2;widows:2}}`;const html='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>Life Reset — 읽기 전용 기록</title><style>'+css+'</style></head><body>'+a.outerHTML+'</body></html>';const link=el('a');const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));link.href=url;link.download=(snap.essay!==undefined?'Life-Reset-설계문-':'Life-Reset-기록-')+new Date().toISOString().slice(0,10)+'.html';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-$('share').onclick=()=>{const c=$('shareSections');c.replaceChildren();data.sections.forEach((s,i)=>{const l=el('label');const input=el('input');input.type='checkbox';input.value=i;input.checked=true; l.append(input,document.createTextNode(' '+s.title));c.append(l)});$('shareName').value='';$('answeredOnly').checked=true;$('reportEnglish').checked=false;updateShare();$('shareDialog').showModal()};
-$('shareDialog').onchange=updateShare;$('closeShare').onclick=()=>$('shareDialog').close();$('previewReport').onclick=()=>{reportSnapshot=buildReport();if(!reportCount())return;$('reportBody').replaceChildren(...reportContent(reportSnapshot).childNodes);$('shareDialog').close();$('reportView').hidden=false;document.body.classList.add('report-open');window.scrollTo(0,0)};$('downloadReport').onclick=()=>{if(reportCount())exportReport(buildReport())};$('backWorkbook').onclick=()=>{document.body.classList.remove('report-open');$('reportView').hidden=true;window.scrollTo(0,0)};$('saveReport').onclick=()=>{if(reportSnapshot)exportReport(reportSnapshot)};$('printReport').onclick=()=>window.print();
-
-function essayFingerprint(){return JSON.stringify(data.ko.map((_,i)=>String(state[profile][i]||'').trim()))}
-function makeEssay(answers){
-  const seen=new Set(), read=i=>String(answers[i]||'').trim();
-  function pick(ids){for(const id of ids){const t=read(id);if(t&&!seen.has(t)){seen.add(t);return t}}return ''}
-  function quote(t){return '“'+t+'”'}
-  function sentence(ids, lead, tail){const t=pick(ids);return t?lead+quote(t)+tail:''}
-  const blocks=[];
-  function group(parts){const text=parts.filter(Boolean).join(' ');if(text)blocks.push(text)}
-  group([sentence([23,0,1,3,2],'지금까지의 삶을 돌아보며 내가 마주한 것은 ','이다.'),sentence([24,10,9,8],'내가 바꾸고 싶은 내면의 패턴은 ','이다.'),sentence([19,17,15,14,18,16,20,21],'오늘의 행동을 관찰하며 기록한 생각은 ','이다.')]);
-  group([sentence([30,25,4,5,6,7],'내가 더 이상 원하지 않는 삶은 ','이다.'),sentence([8],'변화를 위해 내려놓고 싶은 정체성은 ','이다.')]);
-  group([sentence([31,26,11],'앞으로 내가 만들어 가고 싶은 삶은 ','이다.'),sentence([12],'그 삶을 향해 나아가는 나의 정체성을 이렇게 적었다. ','.')]);
-  group([sentence([32,27],'1년 후의 목표는 ','이다.'),sentence([33,28],'이를 위해 앞으로 한 달간 집중할 것은 ','이다.'),sentence([34,29,22,13],'내가 일상에서 실행할 행동은 ','이다.'),sentence([29,22,13],'가장 가까운 실천을 이렇게 정했다. ','.')]);
-  group([sentence([35],'그 과정에서 지키고 싶은 가치는 ','이다.')]);
-  return blocks.join('\n\n');
+function reportContent(snap) {
+  const article = el('article', 'report-body');
+  const isEssay = snap.essay !== undefined;
+  const inEnglish = snap.language === 'en';
+  const title = isEssay ? (inEnglish ? 'My Life Reset Manifesto' : '나의 인생 설계문') : '나의 인생 재설계 기록';
+  const copyLabel = inEnglish ? 'Read-only copy' : '읽기 전용 사본';
+  article.lang = inEnglish ? 'en' : 'ko';
+  article.append(
+    el('div', 'eyebrow', 'LIFE RESET / WORKBOOK'),
+    el('h1', '', 'Life Reset.'),
+    el('p', '', title),
+    el('p', 'report-meta', [snap.name, snap.date, copyLabel].filter(Boolean).join(' · '))
+  );
+  if (isEssay) {
+    const essay = el('div', 'report-essay');
+    for (const paragraph of snap.essay.split(/\n\s*\n/)) essay.append(el('p', '', paragraph));
+    article.append(essay);
+  }
+  for (const section of snap.entries) {
+    article.append(el('h2', '', section.title));
+    for (const group of section.groups) {
+      article.append(el('h3', '', group.title));
+      for (const item of group.items) {
+        const question = el('div', 'report-q');
+        const i = item.i;
+        const number = i >= 14 && i <= 19 ? data.times[i - 14] : String(i + 1).padStart(2, '0');
+        question.append(el('p', 'rq', number + ' / ' + data.ko[i]));
+        if (snap.english) question.append(el('p', 'report-meta', data.en[i]));
+        question.append(el('p', 'ra', item.answer.trim() ? item.answer : '(미작성)'));
+        article.append(question);
+      }
+    }
+  }
+  const source = inEnglish
+    ? 'Dan Koe · How to Fix Your Entire Life in 1 Day · Parts VI–VII / Personal workbook'
+    : 'Dan Koe · How to Fix Your Entire Life in 1 Day · VI–VII 실천 부분 / 개인 작성 기록';
+  article.append(el('p', 'report-source', source));
+  return article;
 }
-function essaySnapshot(){return {name:'',date:new Date().toLocaleDateString('ko-KR'),english:false,entries:[],essay:String(state[profile].__essay||'').trim()}}
-function renderEssay(main){
-  const a=state[profile]; const hasAnswers=data.ko.some((_,i)=>String(a[i]||'').trim());
-  if(typeof a.__essay!=='string'&&hasAnswers){a.__essay=makeEssay(a);a.__essaySource=essayFingerprint();save()}
-  const head=el('div','section-head');head.append(el('div','eyebrow','YOUR NEXT CHAPTER'),el('h2','','나의 인생 설계문'),el('p','muted','My Life Reset Manifesto'),el('p','','지금까지의 답변 중 핵심 내용을 하나의 글로 모았습니다. 내 말로 다듬어 앞으로의 방향을 기록하세요.'));main.append(head);
-  const sheet=el('section','essay-sheet');const title=el('h3','','앞으로 내가 살아갈 삶');const note=el('p','essay-notice','작성한 답변을 문단별로 배치하는 자동 초안입니다. AI가 해석하거나 새로운 내용을 덧붙이지 않습니다. 일부 세부 답변은 생략되며, 원문 답변은 워크북에 남아 있습니다.');
-  const field=el('textarea','answer');field.id='essayText';field.setAttribute('aria-label','나의 인생 설계문');field.placeholder='워크북에 답변을 작성하면 여기에 나의 설계문 초안이 나타납니다.';field.value=a.__essay||'';
-  const notice=el('p','essay-notice');notice.setAttribute('role','status');const buttons=el('div','essay-actions');const regen=el('button','','답변으로 다시 만들기'),copy=el('button','','글 복사'),pdf=el('button','primary','설계문 PDF / 인쇄'),html=el('button','','읽기 전용 HTML');
-  function sync(){const empty=!field.value.trim();copy.disabled=pdf.disabled=html.disabled=empty;regen.disabled=!hasAnswers;notice.textContent=a.__essaySource&&a.__essaySource!==essayFingerprint()?'워크북 답변이 변경되었습니다. 현재 글을 유지하거나 다시 만들 수 있습니다.':(!storage?'자동 저장 불가 · 백업해 주세요':'수정한 글은 이 브라우저에 자동 저장됩니다.')}
-  field.oninput=()=>{a.__essay=field.value;save();sync()};regen.onclick=()=>{if(field.value.trim()&&!confirm('현재 설계문을 새 초안으로 바꿀까요? 직접 수정한 내용은 사라집니다.'))return;a.__essay=makeEssay(a);a.__essaySource=essayFingerprint();field.value=a.__essay;save();sync()};
+
+function openReport(snapshot) {
+  reportSnapshot = snapshot;
+  const content = reportContent(snapshot);
+  const body = $('reportBody');
+  body.lang = content.lang;
+  body.replaceChildren(...content.childNodes);
+  $('reportView').hidden = false;
+  document.body.classList.add('report-open');
+  window.scrollTo(0, 0);
+}
+
+function exportReport(snap){const a=reportContent(snap);const css=`:root{color-scheme:light;--line:#dedfd8;--muted:#666c63}*{box-sizing:border-box}body{font:15px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;color:#252823;background:#faf9f6;margin:0;padding:35px 22px}article{max-width:780px;margin:auto}.eyebrow{font-size:11px;letter-spacing:.14em;color:#666c63}h1{font:46px Georgia,serif;margin:12px 0}h2{font-size:24px;border-bottom:1px solid #dedfd8;padding-bottom:8px;margin:32px 0 12px}h3{font-size:17px;margin:20px 0 8px}.report-meta,.report-source{font-size:13px;color:#666c63}.report-q{margin:16px 0 22px;overflow-wrap:anywhere}.rq{font-weight:600;white-space:pre-wrap;margin:0 0 6px}.ra{white-space:pre-wrap;margin:0;padding:12px 15px;background:#fff;border-left:2px solid #dedfd8;overflow-wrap:anywhere}.report-essay{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;margin:25px 0}.report-essay p{white-space:pre-wrap}.report-source{margin-top:30px;border-top:1px solid #dedfd8;padding-top:15px}@media print{@page{size:A4;margin:17mm}body{padding:0;background:white;font-size:11pt}h2,h3,.rq{break-after:avoid}.ra{padding:5px 10px;orphans:2;widows:2}}`;const pageTitle = a.lang === 'en' ? 'Life Reset — My Life Reset Manifesto' : 'Life Reset — 읽기 전용 기록';
+const html='<!doctype html><html lang="'+a.lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>'+pageTitle+'</title><style>'+css+'</style></head><body>'+a.outerHTML+'</body></html>';const link=el('a');const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));link.href=url;link.download=(snap.language === 'en' ? 'Life-Reset-Manifesto-' : snap.essay !== undefined ? 'Life-Reset-설계문-' : 'Life-Reset-기록-')+new Date().toISOString().slice(0,10)+'.html';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('share').onclick=()=>{const c=$('shareSections');c.replaceChildren();data.sections.forEach((s,i)=>{const l=el('label');const input=el('input');input.type='checkbox';input.value=i;input.checked=true; l.append(input,document.createTextNode(' '+s.title));c.append(l)});$('shareName').value='';$('answeredOnly').checked=true;$('reportEnglish').checked=false;updateShare();$('shareDialog').showModal()};
+$('shareDialog').onchange=updateShare;$('closeShare').onclick=()=>$('shareDialog').close();$('previewReport').onclick = () => {
+  const snapshot = buildReport();
+  if (!snapshot.entries.length) return;
+  $('shareDialog').close();
+  openReport(snapshot);
+};$('downloadReport').onclick=()=>{if(reportCount())exportReport(buildReport())};$('backWorkbook').onclick=()=>{document.body.classList.remove('report-open');$('reportView').hidden=true;window.scrollTo(0,0)};$('saveReport').onclick=()=>{if(reportSnapshot)exportReport(reportSnapshot)};$('printReport').onclick=()=>window.print();
+
+const essayFields = {
+  ko: { text: '__essay', source: '__essaySource' },
+  en: { text: '__essayEn', source: '__essayEnSource' }
+};
+
+function essayLanguage(answers) {
+  return answers.__essayLanguage === 'en' ? 'en' : 'ko';
+}
+
+function essayFingerprint(answers) {
+  return JSON.stringify(data.ko.map((_, i) => String(answers[i] || '').trim()));
+}
+
+function makeEssay(answers, language) {
+  const seen = new Set();
+  function sentence(ids, korean, english, koreanEnding = '이다.') {
+    for (const id of ids) {
+      const answer = String(answers[id] || '').trim();
+      if (!answer || seen.has(answer)) continue;
+      seen.add(answer);
+      if (language === 'ko') return `${korean} “${answer}”${koreanEnding}`;
+      const ending = /[.!?…]$/.test(answer) ? '' : '.';
+      return `${english} “${answer}”${ending}`;
+    }
+    return '';
+  }
+
+  const paragraphs = [
+    [
+      sentence([23, 0, 1, 3, 2], '지금까지의 삶을 돌아보며 내가 마주한 것은', 'Looking back on my life, I’ve come face to face with'),
+      sentence([24, 10, 9, 8], '내가 바꾸고 싶은 내면의 패턴은', 'The pattern I want to change is'),
+      sentence([19, 17, 15, 14, 18, 16, 20, 21], '오늘의 행동을 관찰하며 기록한 생각은', 'As I watched how I spent my day, I wrote down')
+    ],
+    [
+      sentence([30, 25, 4, 5, 6, 7], '내가 더 이상 원하지 않는 삶은', 'What I want to leave behind is'),
+      sentence([8], '변화를 위해 내려놓고 싶은 정체성은', 'To make room for change, I want to let go of this idea about who I am'),
+    ],
+    [
+      sentence([31, 26, 11], '앞으로 내가 만들어 가고 싶은 삶은', 'The life I want to build is'),
+      sentence([12], '그 삶을 향해 나아가는 나의 정체성을 이렇게 적었다.', 'I described the person I want to become in these words.', '.')
+    ],
+    [
+      sentence([32, 27], '1년 후의 목표는', 'My goal for the next year is'),
+      sentence([33, 28], '이를 위해 앞으로 한 달간 집중할 것은', 'Over the next month, I’ll focus on'),
+      sentence([34, 29, 22, 13], '내가 일상에서 실행할 행동은', 'In my daily life, I’ll put this into practice through'),
+      sentence([29, 22, 13], '가장 가까운 실천을 이렇게 정했다.', 'Here’s the first step I chose.', '.')
+    ],
+    [
+      sentence([35], '그 과정에서 지키고 싶은 가치는', 'The value I want to stay true to along the way is')
+    ]
+  ];
+  return paragraphs.map(parts => parts.filter(Boolean).join(' ')).filter(Boolean).join('\n\n');
+}
+
+function essaySnapshot() {
+  const answers = state[profile];
+  const language = essayLanguage(answers);
+  return {
+    name: '', date: new Date().toLocaleDateString(language === 'en' ? 'en-US' : 'ko-KR'),
+    language, entries: [], essay: String(answers[essayFields[language].text] || '').trim()
+  };
+}
+
+function renderEssay(main) {
+  const answers = state[profile];
+  const hasAnswers = data.ko.some((_, i) => String(answers[i] || '').trim());
+  const head = el('div', 'section-head');
+  head.append(el('div','eyebrow','YOUR NEXT CHAPTER'), el('h2','','나의 인생 설계문'),
+    el('p','muted','My Life Reset Manifesto'), el('p','','지금까지의 답변 중 핵심 내용을 하나의 글로 모았습니다. 내 말로 다듬어 앞으로의 방향을 기록하세요.'));
+  main.append(head);
+
+  const sheet = el('section', 'essay-sheet');
+  const title = el('h3', '', '앞으로 내가 살아갈 삶');
+  const languages = el('fieldset', 'essay-languages');
+  languages.append(el('legend', '', '설계문 언어'));
+  for (const [value, text] of [['ko', '한국어'], ['en', 'English']]) {
+    const option = el('input');
+    option.type = 'radio';
+    option.name = 'essayLanguage';
+    option.value = value;
+    option.checked = value === essayLanguage(answers);
+    option.onchange = () => showDraft(value);
+    const label = el('label');
+    label.lang = value;
+    label.append(option, document.createTextNode(text));
+    languages.append(label);
+  }
+  const note = el('p', 'essay-notice', '선택한 언어의 문장에 답변을 작성한 그대로 인용합니다. 한국어와 영어 설계문은 각각 저장됩니다.');
+  const field = el('textarea', 'answer');
+  field.id = 'essayText';
+  field.setAttribute('aria-label', '나의 인생 설계문');
+  const notice = el('p', 'essay-notice');
+  notice.setAttribute('role', 'status');
+  const buttons = el('div', 'essay-actions');
+  const regen = el('button', '', '답변으로 다시 만들기');
+  const copy = el('button', '', '글 복사');
+  const pdf = el('button', 'primary', '설계문 PDF / 인쇄');
+  const html = el('button', '', '읽기 전용 HTML');
+
+  function sync() {
+    const source = answers[essayFields[essayLanguage(answers)].source];
+    copy.disabled = pdf.disabled = html.disabled = !field.value.trim();
+    regen.disabled = !hasAnswers;
+    if (!storage) {
+      notice.textContent = '자동 저장 불가 · 백업해 주세요';
+    } else if (source && source !== essayFingerprint(answers)) {
+      notice.textContent = '워크북 답변이 변경되었습니다. 현재 글을 유지하거나 다시 만들 수 있습니다.';
+    } else {
+      notice.textContent = '수정한 글은 이 브라우저에 자동 저장됩니다.';
+    }
+  }
+
+  function generateDraft(language) {
+    const { text, source } = essayFields[language];
+    answers[text] = makeEssay(answers, language);
+    answers[source] = essayFingerprint(answers);
+  }
+
+  function showDraft(language) {
+    const { text } = essayFields[language];
+    const firstDraft = typeof answers[text] !== 'string' && hasAnswers;
+    const changed = language !== essayLanguage(answers);
+    if (firstDraft) generateDraft(language);
+    if (changed) answers.__essayLanguage = language;
+    if (firstDraft || changed) save();
+    field.lang = language;
+    field.placeholder = language === 'en'
+      ? 'Answer the workbook questions to generate your manifesto, or start writing here.'
+      : '워크북에 답변을 작성하면 여기에 나의 설계문 초안이 나타납니다.';
+    field.value = answers[text] || '';
+    sync();
+  }
+
+  field.oninput = () => {
+    answers[essayFields[essayLanguage(answers)].text] = field.value;
+    save();
+    sync();
+  };
+  regen.onclick = () => {
+    const language = essayLanguage(answers);
+    const label = language === 'en' ? '영어' : '한국어';
+    if (field.value.trim() && !confirm(`${label} 설계문을 새 초안으로 바꿀까요? 이 설계문에 직접 수정한 내용은 사라집니다.`)) return;
+    generateDraft(language);
+    save();
+    showDraft(language);
+  };
   copy.onclick=async()=>{try{await navigator.clipboard.writeText(field.value);notice.textContent='설계문을 복사했습니다.'}catch(e){field.select();try{if(document.execCommand('copy')){notice.textContent='설계문을 복사했습니다.';return}}catch(e){}notice.textContent='글을 선택했습니다. 복사 단축키를 눌러 주세요.'}};
-  pdf.onclick=()=>{reportSnapshot=essaySnapshot();$('reportBody').replaceChildren(...reportContent(reportSnapshot).childNodes);$('reportView').hidden=false;document.body.classList.add('report-open');window.scrollTo(0,0)};html.onclick=()=>exportReport(essaySnapshot());
-  buttons.append(regen,copy,pdf,html);sheet.append(title,note,field,buttons,notice);main.append(sheet);const pager=el('div','pager'),back=el('button','','이전 단계'),bak=el('button','','내 기록 백업');back.onclick=()=>go(3);bak.onclick=backup;pager.append(back,bak);main.append(pager);sync();
+  pdf.onclick = () => openReport(essaySnapshot());
+  html.onclick = () => exportReport(essaySnapshot());
+
+  buttons.append(regen, copy, pdf, html);
+  sheet.append(title, languages, note, field, buttons, notice);
+  main.append(sheet);
+  const pager = el('div', 'pager');
+  const back = el('button', '', '이전 단계');
+  const bak = el('button', '', '내 기록 백업');
+  back.onclick = () => go(3);
+  bak.onclick = backup;
+  pager.append(back, bak);
+  main.append(pager);
+  showDraft(essayLanguage(answers));
 }
 
 render();
